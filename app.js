@@ -1,3 +1,5 @@
+require('dotenv').config();
+const crypto = require('crypto');
 const express = require('express');
 const exphbs = require('express-handlebars');
 const session = require('express-session');
@@ -32,7 +34,7 @@ app.use(express.json());
 app.use(
     session({
         name: 'session',
-        secret: 'nosso_secret',
+        secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
         resave: false,
         saveUninitialized: false,
         store: FileStore({
